@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 9 Trigonometry Assessment</title>
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus+Jakarta+Sans', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+
+        .glass-header {
+            background: rgba(79, 70, 229, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .question-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .option-btn {
+            transition: all 0.2s ease;
+        }
+
+        .correct-bg { background-color: #ecfdf5; border-color: #10b981; }
+        .wrong-bg { background-color: #fef2f2; border-color: #ef4444; }
+        
+        @media print {
+            .no-print { display: none; }
+            .print-only { display: block; }
+            body { background: white; }
+        }
+    </style>
+</head>
+<body class="text-slate-900 pb-20">
+
+    <!-- Header -->
+    <header class="glass-header text-white sticky top-0 z-50 shadow-xl no-print">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 p-2 rounded-xl">
+                    <i data-lucide="graduation-cap" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight">Grade 9 Mathematics</h1>
+                    <p class="text-xs font-bold opacity-80 uppercase tracking-widest text-yellow-300">Unit 5: Trigonometry</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div id="timer-box" class="flex items-center gap-2 px-4 py-2 bg-black/20 rounded-xl border border-white/20">
+                    <i data-lucide="timer" class="w-5 h-5 text-yellow-300"></i>
+                    <span id="timer-display" class="font-mono text-xl font-bold">120:00</span>
+                </div>
+                <div class="bg-white text-indigo-600 px-4 py-2 rounded-xl font-black shadow-lg">
+                    <span id="score-display">0</span> <span class="text-xs opacity-50">/ 50</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 mt-8">
+        
+        <!-- Results Dashboard (Hidden by default) -->
+        <section id="results-dashboard" class="hidden mb-10 bg-white p-8 rounded-[2rem] shadow-2xl border-b-8 border-indigo-600 animate-bounce-short">
+            <div class="text-center">
+                <div class="inline-flex p-4 bg-yellow-100 rounded-full mb-4 text-yellow-600">
+                    <i data-lucide="trophy" class="w-10 h-10"></i>
+                </div>
+                <h2 class="text-3xl font-black mb-6">Assessment Completed!</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                    <div class="p-4 bg-slate-50 rounded-2xl">
+                        <p class="text-xs font-bold text-slate-400 uppercase">Student Name</p>
+                        <p id="res-name" class="text-lg font-bold">-</p>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-2xl">
+                        <p class="text-xs font-bold text-slate-400 uppercase">Student ID</p>
+                        <p id="res-id" class="text-lg font-bold">-</p>
+                    </div>
+                    <div class="p-4 bg-indigo-50 rounded-2xl border border-indigo-100">
+                        <p class="text-xs font-bold text-indigo-400 uppercase">Total Score</p>
+                        <p id="res-score" class="text-2xl font-black text-indigo-600">0%</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-3 no-print">
+                    <button onclick="window.print()" class="bg-slate-800 text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2">
+                        <i data-lucide="printer" class="w-5 h-5"></i> Print Results
+                    </button>
+                    <button onclick="emailTeacher()" class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2">
+                        <i data-lucide="mail" class="w-5 h-5"></i> Email Teacher
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Identity Form -->
+        <section id="identity-section" class="bg-white p-8 rounded-3xl shadow-sm mb-10 border-l-8 border-indigo-500 no-print">
+            <h2 class="text-xl font-black mb-6 flex items-center gap-2">
+                <i data-lucide="user-check" class="text-indigo-500"></i>
+                Student Information
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-xs font-black text-slate-400 uppercase mb-2">Full Name</label>
+                    <input type="text" id="student-name" class="w-full px-4 py-3 rounded-xl bg-slate-50 border-2 border-slate-100 focus:border-indigo-500 outline-none font-bold" placeholder="Your name...">
+                </div>
+                <div>
+                    <label class="block text-xs font-black text-slate-400 uppercase mb-2">Student ID</label>
+                    <input type="text" id="student-id" class="w-full px-4 py-3 rounded-xl bg-slate-50 border-2 border-slate-100 focus:border-indigo-500 outline-none font-bold" placeholder="ID Number...">
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="space-y-8">
+            <!-- Questions injected by JS -->
+        </div>
+
+        <!-- Submit Button -->
+        <div id="submit-section" class="mt-12 text-center no-print">
+            <button onclick="finalizeQuiz()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-black py-5 px-12 rounded-2xl shadow-xl transition-all transform hover:-translate-y-1 active:scale-95 text-lg">
+                SUBMIT FINAL ASSESSMENT
+            </button>
+        </div>
+
+    </main>
+
+    <script>
+        const QUESTIONS = [
+            { id: 0, type: 'mcq', q: "What is the side opposite to the right angle in a right-angled triangle called?", options: ["Base", "Perpendicular side", "Hypotenuse", "Adjacent side"], correct: 2, exp: "The hypotenuse is the longest side and lies directly opposite the 90° angle." },
+            { id: 1, type: 'mcq', q: "What is the sum of the two interior angles other than the right angle in a right-angled triangle?", options: ["45°", "60°", "90°", "180°"], correct: 2, exp: "Total sum is 180°. 180° - 90° = 90° for the remaining two." },
+            { id: 2, type: 'mcq', q: "If one angle is 90° and the other two are equal to 45° each, what is the triangle called?", options: ["Equilateral", "Isosceles right-angled", "Scalene right-angled", "Obtuse"], correct: 1, exp: "Equal angles (45°) imply two equal sides, making it isosceles." },
+            { id: 3, type: 'mcq', q: "Which of the following sets of side lengths can form a valid right-angled triangle?", options: ["5, 6, 2", "1, 2, √3", "√2, √3, √5", "Both B and C"], correct: 3, exp: "Both B and C satisfy a² + b² = c²." },
+            { id: 4, type: 'mcq', q: "The word 'trigonometry' is derived from Greek words meaning:", options: ["Triangle measuring", "Angle measuring", "Three sides", "Circle measuring"], correct: 0, exp: "'Trigonon' (triangle) + 'metron' (measure)." },
+            { id: 5, type: 'mcq', q: "For an acute angle A, the ratio (side adjacent to angle A / hypotenuse) defines:", options: ["sin A", "cos A", "tan A", "sec A"], correct: 1, exp: "Cosine is Adjacent over Hypotenuse." },
+            { id: 6, type: 'mcq', q: "If sin A = 3/5 for an acute angle, what is the value of cos A?", options: ["4/5", "3/4", "5/3", "5/4"], correct: 0, exp: "Using sin² A + cos² A = 1, (3/5)² + (4/5)² = 1." },
+            { id: 7, type: 'mcq', q: "If tan A = 1/√2, what is the value of sin A?", options: ["1/√3", "√2/√3", "1/2", "1/√2"], correct: 0, exp: "Hypotenuse = √(1² + (√2)²) = √3. sin = 1/√3." },
+            { id: 8, type: 'mcq', q: "What is the exact value of tan 60°?", options: ["1/√3", "1", "√3", "Undefined"], correct: 2, exp: "From special triangles, tan 60° = √3." },
+            { id: 9, type: 'mcq', q: "Which of the following trigonometric values is undefined?", options: ["sin 90°", "cos 90°", "tan 90°", "tan 0°"], correct: 2, exp: "Tan 90° = 1/0, which is undefined." },
+            { id: 10, type: 'mcq', q: "As an acute angle A increases from 0° to 90°, what happens to the value of sin A?", options: ["Increases from 0 to 1", "Decreases from 1 to 0", "Increases from 0 to undefined", "Remains constant"], correct: 0, exp: "The sine function increases in the first quadrant." },
+            { id: 11, type: 'mcq', q: "As an acute angle A increases from 0° to 90°, what happens to the value of cos A?", options: ["Increases from 0 to 1", "Decreases from 1 to 0", "Increases from 0 to undefined", "Remains constant"], correct: 1, exp: "The cosine function decreases in the first quadrant." },
+            { id: 12, type: 'mcq', q: "What is the height of an equilateral triangle with a side length of 6 units?", options: ["3 units", "3√3 units", "6 units", "6√3 units"], correct: 1, exp: "h = s · sin(60°) = 6 · (√3/2) = 3√3." },
+            { id: 13, type: 'mcq', q: "If 0° < θ < 90° and tan θ = 1, which of the following is NOT true?", options: ["cos θ = √2/2", "cos θ = sin θ", "θ = 45°", "tan θ = sin θ"], correct: 3, exp: "At 45°, tan is 1 but sin is √2/2." },
+            { id: 14, type: 'mcq', q: "If sin θ = 2/3 for an acute angle θ, which of the following is correct?", options: ["cos θ = √5/3", "tan θ = 2/√5", "cos θ = 3/2", "tan θ = √5/2"], correct: 1, exp: "Opp=2, Hyp=3, Adj=√(3²-2²)=√5. Tan=2/√5." },
+            { id: 15, type: 'mcq', q: "Which of the following is NOT correct about a right-angled triangle?", options: ["Angle opposite hypotenuse is 90°", "Hypotenuse is longest side", "Isosceles right triangle has 2 equal sides", "cos θ can be greater than 1"], correct: 3, exp: "Cosine cannot exceed 1 as Adj <= Hyp." },
+            { id: 16, type: 'mcq', q: "What is the value of sin 45°?", options: ["1", "1/2", "1/√2", "√3/2"], correct: 2, exp: "Standard value for 45-45-90 triangles." },
+            { id: 17, type: 'mcq', q: "What is the value of cos 0°?", options: ["0", "1/2", "1", "Undefined"], correct: 2, exp: "At 0°, the adjacent side equals the hypotenuse." },
+            { id: 18, type: 'mcq', q: "The earliest known work on trigonometry was recorded in:", options: ["Greece and Rome", "Egypt and Babylon", "India and China", "Europe and Arabia"], correct: 1, exp: "Historical origin lies in Egypt and Mesopotamia." },
+            { id: 19, type: 'mcq', q: "In ΔABC right-angled at B, if A and C are acute angles, then sin A is equal to:", options: ["sin C", "cos C", "tan A", "cos A"], correct: 1, exp: "Cofunction identity: sin(A) = cos(90-A) = cos(C)." },
+            { id: 20, type: 'fib', q: "A right-angled triangle is a type of triangle that has one of its angles equal to ________ degrees.", correct: "90", exp: "Definition of a right triangle." },
+            { id: 21, type: 'fib', q: "The side opposite to the 90° angle in a right-angled triangle is called the ________.", correct: "hypotenuse", exp: "The hypotenuse is the side opposite the 90° angle." },
+            { id: 22, type: 'fib', q: "The sum of the two interior angles other than the right angle in a right-angled triangle is equal to ________ degrees.", correct: "90", exp: "They are complementary angles." },
+            { id: 23, type: 'fib', q: "If the sides adjacent to the 90° angle are equal in length, the triangle is called an ________ right-angled triangle.", correct: "isosceles", exp: "Equal legs make it isosceles." },
+            { id: 24, type: 'fib', q: "Trigonometry derived from Trigonon (triangle) and Metron (________).", correct: "measure", exp: "Metron means to measure." },
+            { id: 25, type: 'fib', q: "The ratio of the side opposite to angle A to the hypotenuse is the ________ of angle A.", correct: "sine", exp: "SOH part of SOH CAH TOA." },
+            { id: 26, type: 'fib', q: "The ratio of the side adjacent to angle A to the hypotenuse is the ________ of angle A.", correct: "cosine", exp: "CAH part of SOH CAH TOA." },
+            { id: 27, type: 'fib', q: "The ratio of the side opposite to angle A to the side adjacent to angle A is the ________ of angle A.", correct: "tangent", exp: "TOA part of SOH CAH TOA." },
+            { id: 28, type: 'fib', q: "Trigonometric ratios remain ________ as long as the angle remains the same.", correct: "unchanged", exp: "Ratios are scale-independent." },
+            { id: 29, type: 'fib', q: "The value of tan 90° is mathematically ________.", correct: "undefined", exp: "Division by zero occurs." },
+            { id: 30, type: 'fib', q: "As angle A increases from 0° to 90°, sin A increases from 0 to ________.", correct: "1", exp: "Max value of sin is 1 at 90°." },
+            { id: 31, type: 'fib', q: "As angle A increases from 0° to 90°, cos A decreases from 1 to ________.", correct: "0", exp: "Min value of cos is 0 at 90°." },
+            { id: 32, type: 'fib', q: "If b² + p² = h², then ∠B = ________ degrees.", correct: "90", exp: "Converse of Pythagorean theorem." },
+            { id: 33, type: 'fib', q: "The exact value of cos 60° is equal to the value of sin ________.", correct: "30", exp: "Complementary: 90 - 60 = 30." },
+            { id: 34, type: 'fib', q: "Early astronomers used trigonometry to find out the distances of the ________ and planets.", correct: "stars", exp: "Historical application in astronomy." },
+            { id: 35, type: 'tf', q: "The hypotenuse is always the longest side of a right-angled triangle.", correct: true, exp: "It is opposite the largest angle." },
+            { id: 36, type: 'tf', q: "For any acute angle A, the value of tan A is always less than 1.", correct: false, exp: "Tan 60° = 1.732 > 1." },
+            { id: 37, type: 'tf', q: "If b² + p² = h², the triangle is a right-angled triangle.", correct: true, exp: "Pythagorean Theorem holds." },
+            { id: 38, type: 'tf', q: "The value of trigonometric ratios depends on the size of the triangle.", correct: false, exp: "It depends only on the angle." },
+            { id: 39, type: 'tf', q: "In a right-angled triangle, the sum of the two interior acute angles is always 90°.", correct: true, exp: "Complementary property." },
+            { id: 40, type: 'tf', q: "sin 45° and cos 45° have the exact same value.", correct: true, exp: "Both are 1/√2." },
+            { id: 41, type: 'tf', q: "The numbers 3, 4, and 5 can form a right-angled triangle.", correct: true, exp: "3² + 4² = 5²." },
+            { id: 42, type: 'tf', q: "As the angle increases from 0° to 90°, the value of tan decreases.", correct: false, exp: "Tan increases from 0 to ∞." },
+            { id: 43, type: 'tf', q: "sin 90° has a value of 0.", correct: false, exp: "sin 90° = 1." },
+            { id: 44, type: 'tf', q: "cos 0° is equal to 1.", correct: true, exp: "Max projection at 0°." },
+            { id: 45, type: 'tf', q: "If sin θ = 1/3, then cos θ = 2√2/3.", correct: true, exp: "√(1 - (1/3)²) = √(8/9) = 2√2/3." },
+            { id: 46, type: 'tf', q: "The value of cos θ can sometimes be greater than 1.", correct: false, exp: "Adj side cannot be longer than Hyp." },
+            { id: 47, type: 'tf', q: "Early astronomers used trigonometry for planetary distances.", correct: true, exp: "Known historical fact." },
+            { id: 48, type: 'tf', q: "The perpendicular and base are the sides adjacent to the right angle.", correct: true, exp: "Legs of the triangle." },
+            { id: 49, type: 'tf', q: "The intersection of row/column in trig tables provides the value.", correct: true, exp: "Standard use of mathematical tables." }
+        ];
+
+        let timeLeft = 120 * 60;
+        let responses = {};
+        let isSubmitted = false;
+
+        // Initialize Lucide Icons
+        window.onload = () => {
+            renderQuestions();
+            startTimer();
+            lucide.createIcons();
+        };
+
+        function renderQuestions() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = QUESTIONS.map((q, i) => {
+                let optionsHtml = '';
+                
+                if (q.type === 'mcq') {
+                    optionsHtml = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+                        ${q.options.map((opt, idx) => `
+                            <button onclick="handleSelection(${i}, ${idx})" id="q${i}-opt${idx}" class="option-btn text-left p-4 rounded-xl border-2 border-slate-100 hover:border-indigo-300 bg-white font-semibold flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center text-xs font-black border">${String.fromCharCode(65+idx)}</span>
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>`;
+                } else if (q.type === 'tf') {
+                    optionsHtml = `<div class="flex gap-4 mt-4">
+                        <button onclick="handleSelection(${i}, 'true')" id="q${i}-opttrue" class="option-btn px-8 py-3 rounded-xl border-2 border-slate-100 font-bold bg-white">True</button>
+                        <button onclick="handleSelection(${i}, 'false')" id="q${i}-optfalse" class="option-btn px-8 py-3 rounded-xl border-2 border-slate-100 font-bold bg-white">False</button>
+                    </div>`;
+                } else {
+                    optionsHtml = `<div class="mt-4">
+                        <input type="text" onblur="handleSelection(${i}, this.value)" id="q${i}-input" class="w-full max-w-md px-4 py-3 border-2 border-slate-100 rounded-xl outline-none focus:border-indigo-500 font-bold" placeholder="Type answer here...">
+                    </div>`;
+                }
+
+                return `
+                    <div id="card-${i}" class="question-card bg-white p-6 md:p-8 rounded-[2rem] shadow-sm border border-slate-100 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-24 h-24 -mr-8 -mt-8 bg-indigo-50 rounded-full opacity-30 blur-2xl"></div>
+                        <div class="flex justify-between items-start relative z-10">
+                            <div>
+                                <span class="text-[10px] font-black uppercase tracking-widest text-indigo-400 mb-1 block">${q.type.toUpperCase()} Question</span>
+                                <h3 class="text-lg font-bold text-slate-800">
+                                    <span class="opacity-20 mr-2">#${i+1}</span>
+                                    ${q.q}
+                                </h3>
+                            </div>
+                            <div id="status-${i}" class="hidden"></div>
+                        </div>
+                        ${optionsHtml}
+                        <div id="feedback-${i}" class="hidden mt-6 p-5 rounded-2xl animate-in slide-in-from-top-4"></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function handleSelection(qIdx, val) {
+            if (isSubmitted) return;
+            
+            const question = QUESTIONS[qIdx];
+            let isCorrect = false;
+
+            if (question.type === 'mcq') isCorrect = parseInt(val) === question.correct;
+            else if (question.type === 'tf') isCorrect = val === question.correct.toString();
+            else if (question.type === 'fib') isCorrect = val.trim().toLowerCase() === question.correct.toLowerCase();
+
+            responses[qIdx] = { value: val, correct: isCorrect };
+            updateUI(qIdx, isCorrect, val);
+            calculateScore();
+        }
+
+        function updateUI(qIdx, isCorrect, val) {
+            const card = document.getElementById(`card-${qIdx}`);
+            const feedback = document.getElementById(`feedback-${qIdx}`);
+            const status = document.getElementById(`status-${qIdx}`);
+            const question = QUESTIONS[qIdx];
+
+            // Update Card border
+            card.classList.remove('border-slate-100');
+            card.classList.add(isCorrect ? 'correct-bg' : 'wrong-bg');
+
+            // Set Feedback Content
+            feedback.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <i data-lucide="${isCorrect ? 'check-circle' : 'alert-circle'}" class="w-5 h-5 ${isCorrect ? 'text-emerald-500' : 'text-rose-500'}"></i>
+                    <div>
+                        <p class="text-sm font-black uppercase ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${isCorrect ? 'Correct!' : 'Incorrect'}</p>
+                        ${!isCorrect ? `<p class="text-sm font-bold text-slate-700">Answer: ${question.type === 'mcq' ? question.options[question.correct] : question.correct}</p>` : ''}
+                        <p class="text-xs text-slate-500 mt-1 italic">"${question.exp}"</p>
+                    </div>
+                </div>
+            `;
+            feedback.className = `mt-6 p-5 rounded-2xl ${isCorrect ? 'bg-emerald-100' : 'bg-rose-100'}`;
+            
+            // Show Status Icon
+            status.innerHTML = `<i data-lucide="${isCorrect ? 'check-circle-2' : 'x-circle'}" class="w-8 h-8 ${isCorrect ? 'text-emerald-500' : 'text-rose-500'}"></i>`;
+            status.classList.remove('hidden');
+
+            // Lock Options
+            if (question.type === 'mcq' || question.type === 'tf') {
+                const btns = card.querySelectorAll('button');
+                btns.forEach(b => {
+                    b.disabled = true;
+                    b.classList.add('opacity-50');
+                    if (b.id === `q${qIdx}-opt${val}`) {
+                        b.classList.remove('opacity-50');
+                        b.classList.add(isCorrect ? 'bg-emerald-600' : 'bg-rose-600', 'text-white', 'border-transparent');
+                    }
+                });
+            } else {
+                const input = document.getElementById(`q${qIdx}-input`);
+                input.disabled = true;
+                input.classList.add(isCorrect ? 'border-emerald-500' : 'border-rose-500');
+            }
+
+            lucide.createIcons();
+        }
+
+        function calculateScore() {
+            const score = Object.values(responses).filter(r => r.correct).length;
+            document.getElementById('score-display').innerText = score;
+        }
+
+        function startTimer() {
+            const display = document.getElementById('timer-display');
+            const interval = setInterval(() => {
+                if (isSubmitted) {
+                    clearInterval(interval);
+                    return;
+                }
+                timeLeft--;
+                const h = Math.floor(timeLeft / 3600);
+                const m = Math.floor((timeLeft % 3600) / 60);
+                const s = timeLeft % 60;
+                display.innerText = `${h > 0 ? h + ':' : ''}${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+
+                if (timeLeft < 300) {
+                    document.getElementById('timer-box').classList.add('bg-rose-600', 'animate-pulse');
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(interval);
+                    finalizeQuiz();
+                }
+            }, 1000);
+        }
+
+        function finalizeQuiz() {
+            const name = document.getElementById('student-name').value;
+            const id = document.getElementById('student-id').value;
+
+            if (!name || !id) {
+                alert("Please enter your Name and ID before finishing.");
+                document.getElementById('identity-section').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            isSubmitted = true;
+            const score = Object.values(responses).filter(r => r.correct).length;
+            const percent = Math.round((score / 50) * 100);
+
+            document.getElementById('res-name').innerText = name;
+            document.getElementById('res-id').innerText = id;
+            document.getElementById('res-score').innerText = `${percent}% (${score}/50)`;
+            document.getElementById('results-dashboard').classList.remove('hidden');
+            document.getElementById('submit-section').classList.add('hidden');
+            document.getElementById('identity-section').classList.add('opacity-50', 'pointer-events-none');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function emailTeacher() {
+            const score = document.getElementById('res-score').innerText;
+            const name = document.getElementById('res-name').innerText;
+            const body = `Trigonometry Assessment Result\nStudent: ${name}\nScore: ${score}`;
+            window.location.href = `mailto:mesayferedegn2@gmail.com?subject=Result: ${name}&body=${encodeURIComponent(body)}`;
+        }
+    </script>
+</body>
+</html>
